@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4: Reset Button</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        button[type="reset"] {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #5a6268;
+        }
+
+        #greeting-message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Greeting App with Reset</h1>
+        <form id="greeting-form">
+            <input type="text" id="username" placeholder="Enter your name" required>
+            <div class="button-group">
+                <button type="submit">Submit</button>
+                <button type="reset" id="reset-btn">Reset</button>
+            </div>
+        </form>
+        <div id="greeting-message"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('greeting-form');
+        const messageDiv = document.getElementById('greeting-message');
+        const usernameInput = document.getElementById('username');
+        const resetBtn = document.getElementById('reset-btn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = usernameInput.value.trim();
+
+            if (!name) return;
+
+            // Reuse the API logic from Task 3, assuming backend is same or similar
+            // Since this is Task 4, and instructions imply building on previous, I'll use the fetch if backend exists.
+            // However, to make it standalone compliant if backend isn't running for Task 4 specifically, I might fallback or ensure backend.
+            // The instruction "Convert to Use REST API" was Task 3. Task 4 says "Add Reset Button".
+            // It's safest to keep the API logic if I'm copying Task 3.
+
+            try {
+                // Determine if we are running in an environment with the backend. 
+                // For simplicity, I'll use the same relative path '/greet' assuming served by same server.
+                const response = await fetch('/greet', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    messageDiv.textContent = data.message;
+                    messageDiv.style.color = '#28a745';
+                } else {
+                    messageDiv.textContent = 'Error';
+                }
+            } catch (e) {
+                // Fallback for standalone opening (if user opens HTML directly)
+                console.warn('API not available, using local logic');
+                messageDiv.textContent = `Hello ${name}`;
+                messageDiv.style.color = '#28a745';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            // Default reset behavior clears inputs, but we also manually clear message
+            messageDiv.textContent = '';
+            usernameInput.value = ''; // Ensure input is cleared
+        });
+    </script>
+</body>
+
+</html>

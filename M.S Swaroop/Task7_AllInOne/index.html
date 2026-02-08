@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Assignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e9ecef;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: #495057;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: white;
+            border-bottom: 3px solid #007bff;
+            color: #007bff;
+        }
+
+        .tab:hover:not(.active) {
+            background-color: #ced4da;
+        }
+
+        .content {
+            padding: 2rem;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Shared Styles */
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 120px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+        }
+
+        .btn-submit {
+            background-color: #007bff;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+        }
+
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 1.2em;
+        }
+
+        .success {
+            color: #28a745;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .info {
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" onclick="openTab('greet')">Greeting App</div>
+            <div class="tab" onclick="openTab('json')">JSON Validator</div>
+        </div>
+
+        <!-- Greeting Tab -->
+        <div id="greet" class="content active">
+            <h2>Greeting App</h2>
+            <input type="text" id="greet-input" placeholder="Enter your name">
+            <div class="button-group">
+                <button class="btn-submit" onclick="submitGreeting()">Submit</button>
+                <button class="btn-reset" onclick="resetGreeting()">Reset</button>
+            </div>
+            <div id="greet-result" class="result"></div>
+        </div>
+
+        <!-- JSON Validator Tab -->
+        <div id="json" class="content">
+            <h2>JSON Validator</h2>
+            <textarea id="json-input" placeholder="Paste JSON here..."></textarea>
+            <div class="button-group">
+                <button class="btn-submit" onclick="validateJSON()">Validate</button>
+                <button class="btn-reset" onclick="resetJSON()">Reset</button>
+            </div>
+            <div id="json-result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+
+            // Find index to set active tab class (naive logic for 2 tabs)
+            const tabs = document.querySelectorAll('.tab');
+            if (tabName === 'greet') tabs[0].classList.add('active');
+            else tabs[1].classList.add('active');
+
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Greeting Logic
+        function submitGreeting() {
+            const name = document.getElementById('greet-input').value.trim();
+            const resDiv = document.getElementById('greet-result');
+
+            if (name) {
+                // Using local logic for "All-in-One".
+                // Could strictly do API fetch if desired, but local is simpler for a combined demo unless backend is unified.
+                // Instructions say "Optional Enhancement... Two separate sections...". Doesn't strictly mandate API use here, but good to have.
+                // I'll stick to client side for the all-in-one to ensure it works standalone easily.
+                resDiv.textContent = `Hello ${name}`;
+                resDiv.className = 'result success';
+            } else {
+                resDiv.textContent = '';
+            }
+        }
+
+        function resetGreeting() {
+            document.getElementById('greet-input').value = '';
+            document.getElementById('greet-result').textContent = '';
+        }
+
+        // JSON Logic
+        function validateJSON() {
+            const input = document.getElementById('json-input').value.trim();
+            const resDiv = document.getElementById('json-result');
+
+            if (!input) {
+                resDiv.textContent = 'Please enter JSON.';
+                resDiv.className = 'result';
+                return;
+            }
+
+            try {
+                JSON.parse(input);
+                resDiv.textContent = 'Valid JSON';
+                resDiv.className = 'result success';
+            } catch (e) {
+                resDiv.textContent = 'Invalid JSON';
+                resDiv.className = 'result error';
+            }
+        }
+
+        function resetJSON() {
+            document.getElementById('json-input').value = '';
+            const resDiv = document.getElementById('json-result');
+            resDiv.textContent = '';
+            resDiv.className = 'result';
+        }
+    </script>
+
+</body>
+
+</html>
